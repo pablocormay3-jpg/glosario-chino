@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glosario de chino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="kaiti-gb.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: calm study companion, precise, friendly
+   IDEA: a vocabulary notebook stamped with a red seal, read in the order it was learned
+   PICTURE: the glossary itself — big hanzi cards, tone-coloured pinyin, numbered by learning order
+   COLOUR and TYPE: white paper, ink, vermilion seal; tone colours 1 blue 2 green 3 amber 4 red; AR PL KaitiM GB (楷体, simplified, embedded) + Noto Sans
+   LAYOUT: modest title, search + lesson index, lessons in sequence; stacks on phone */
+/* AR PL KaitiM GB (文鼎PL简中楷), Arphic Public License (see LICENSE-AR-PL-KaitiM-GB.txt). Subset: GB2312 characters. */
+@font-face{font-family:"PL Kai GB";src:url("kaiti-gb.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121418);--paper:light-dark(#f4f5f7,#1b1e24);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#5d6370,#9aa1ad);--line:light-dark(#dfe2e7,#2c3038);--seal:light-dark(#c8321e,#ff6a52);
+--t1:light-dark(#2463c9,#78a8ff);--t2:light-dark(#178a5c,#4fd39c);--t3:light-dark(#b97400,#ffbe4a);--t4:light-dark(#c8321e,#ff7b66);--t0:light-dark(#7b818c,#8e95a1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:150px}
+.hz{font-family:"PL Kai GB","Kaiti SC","STKaiti","KaiTi","Noto Serif SC",serif;font-weight:400}
+header{padding:28px max(5vw,16px) 8px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.seal{width:56px;height:56px;border-radius:10px;background:var(--seal);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;text-wrap:balance}
+.sub{margin:2px 0 0;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px max(5vw,16px);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+input[type=search]{width:100%;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+input:focus-visible,a:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.idx{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.idx a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;white-space:nowrap}
+.idx a:hover{border-color:var(--ink)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend b{font-weight:700}
+main{padding:20px max(5vw,16px) 60px;max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:6px;position:relative}
+.num{position:absolute;top:12px;right:14px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.card .big{font-size:50px;line-height:1.1}
+.py{font-size:19px;font-weight:600}
+.py span{white-space:nowrap}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t0{color:var(--t0)}
+.es{font-size:17px;font-weight:600}
+.en{color:var(--mute);font-size:14px}
+.note{font-size:14px;background:var(--paper);border-radius:10px;padding:8px 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:2px 9px;border-radius:99px;background:var(--paper);color:var(--mute)}
+.tag.warn{background:color-mix(in srgb,var(--seal) 14%,transparent);color:var(--seal)}
+h2{font-size:22px;margin:30px 0 12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2 small{color:var(--mute);font-weight:400;font-size:14px}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute);margin-top:20px}
+.empty .hz{font-size:64px;color:var(--seal);display:block}
+.status{color:var(--mute);font-size:14px}
+@media(max-width:600px){.card .big{font-size:44px}header{padding-top:18px}h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="seal hz" aria-hidden="true">词</div>
+  <div><h1>Glosario de chino</h1><p class="sub" id="sub">Palabras nuevas de clase, en el orden en que las aprendo</p></div>
+</header>
+<div class="bar">
+  <input type="search" id="q" placeholder="Buscar: carácter, pinyin, español o inglés" aria-label="Buscar">
+  <div class="legend" aria-label="Colores de tono"><span class="t1"><b>ā</b> tono 1</span><span class="t2"><b>á</b> tono 2</span><span class="t3"><b>ǎ</b> tono 3</span><span class="t4"><b>à</b> tono 4</span><span class="t0"><b>a</b> neutro</span></div>
+</div>
+<main id="out"><p class="status">Cargando el glosario…</p></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TONES={1:'āēīōūǖĀĒĪŌŪǕ',2:'áéíóúǘÁÉÍÓÚǗ',3:'ǎěǐǒǔǚǍĚǏǑǓǙ',4:'àèìòùǜÀÈÌÒÙǛ'};
+const toneOf=s=>{for(const t of [1,2,3,4])for(const c of s)if(TONES[t].includes(c))return t;return 0};
+const bare=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const sylls=py=>String(py||'').trim().split(/[\s'’-]+/).filter(Boolean);
+const isE=s=>/^(zh|ch|sh|[bpmfdtnlgkhzcsrjqxwy])?e$/.test(bare(s).replace(/[^a-zü]/g,''));
+const pyHTML=py=>sylls(py).map(s=>`<span class="t${toneOf(s)}">${esc(s)}</span>`).join(' ');
+const lessonName=w=>w.lessonTitle?`Lección ${w.lesson} · ${w.lessonTitle}`:`Lección ${w.lesson}`;
+const anchor=l=>'leccion-'+String(l).replace(/[^A-Za-z0-9-]/g,'');
+
+let words=[],loaded=false;
+
+function cardHTML(w){
+  const ss=sylls(w.py),t=ss.map(toneOf),tags=[];
+  if(ss.some(isE))tags.push('<span class="tag warn">final -e</span>');
+  if(t.some(x=>x===2||x===3))tags.push('<span class="tag">tono 2/3</span>');
+  if(t.includes(4))tags.push('<span class="tag">tono 4</span>');
+  return `<article class="card">
+    <div class="big hz">${esc(w.hz)}</div>
+    <div class="py">${pyHTML(w.py)}</div>
+    <div class="es">${esc(w.es)}</div>
+    ${w.en?`<div class="en">EN: ${esc(w.en)}</div>`:''}
+    ${w.type?`<div class="en">${esc(w.type)}</div>`:''}
+    ${w.note?`<div class="note">${esc(w.note)}</div>`:''}
+    ${tags.length?`<div class="tags">${tags.join('')}</div>`:''}
+  </article>`;
+}
+function render(){
+  const out=$('#out');
+  $('#sub').textContent=words.length?`${words.length} palabras, en el orden en que las aprendo`:'Palabras nuevas de clase, en el orden en que las aprendo';
+  if(!loaded)return;
+  if(!words.length){out.innerHTML=`<div class="empty"><span class="hz">空</span><p><strong>Todavía no hay palabras.</strong><br>Pronto aparecerán aquí las palabras de clase.</p></div>`;return}
+  const q=bare($('#q').value.trim()).replace(/\s/g,'');
+  const vis=words.filter(w=>!q||[w.hz,w.py,w.es,w.en].some(x=>bare(x).replace(/\s/g,'').includes(q)));
+  out.innerHTML=vis.length?`<div class="grid">${vis.map(cardHTML).join('')}</div>`:'<p class="status">Ninguna palabra coincide con la búsqueda.</p>';
+}
+$('#q').addEventListener('input',render);
+
+(async()=>{
+  try{
+    const r=await fetch('words.json',{cache:'no-cache'});
+    if(!r.ok)throw new Error(r.status);
+    words=(await r.json()).sort((x,y)=>(Number(x.lesson)-Number(y.lesson))||((x.order??0)-(y.order??0)));
+  }catch(e){$('#out').innerHTML='<p class="status">No se pudo cargar el glosario. Comprueba la conexión y recarga.</p>';return}
+  loaded=true;render();
+})();
+}
+</script>
+</body>
+</html>
