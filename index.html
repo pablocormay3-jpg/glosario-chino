@@ -53,13 +53,18 @@ h2 small{color:var(--mute);font-weight:400;font-size:14px}
 .empty{border:2px dashed var(--line);border-radius:18px;padding:40px 20px;text-align:center;color:var(--mute);margin-top:20px}
 .empty .hz{font-size:64px;color:var(--seal);display:block}
 .status{color:var(--mute);font-size:14px}
+.ex summary{cursor:pointer;font-size:14px;color:var(--seal);font-weight:600;min-height:36px;display:flex;align-items:center;gap:6px}
+.ex ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:12px}
+.ex li{border-left:3px solid var(--line);padding-left:10px}
+.ex .s{font-size:24px;line-height:1.3}.ex .p{font-size:15px;font-weight:600}.ex .t{font-size:14px;color:var(--mute)}
+
 @media(max-width:600px){.card .big{font-size:44px}header{padding-top:18px}h2{font-size:19px}}
 </style>
 </head>
 <body>
 <header>
   <div class="seal hz" aria-hidden="true">词</div>
-  <div><h1>Glosario de chino</h1><p class="sub" id="sub">Palabras nuevas de clase, en el orden en que las aprendo</p></div>
+  <div><h1>Glosario de chino</h1><p class="sub" id="sub">Palabras nuevas de clase, en el orden en que las aprendo</p><p class="sub" style="font-size:14px">En los ejemplos, el pinyin lleva ya los cambios de tono (ní hǎo, bú shì).</p></div>
 </header>
 <div class="bar">
   <input type="search" id="q" placeholder="Buscar: carácter, pinyin, español o inglés" aria-label="Buscar">
@@ -80,8 +85,14 @@ const pyHTML=py=>sylls(py).map(s=>`<span class="t${toneOf(s)}">${esc(s)}</span>`
 const lessonName=w=>w.lessonTitle?`Lección ${w.lesson} · ${w.lessonTitle}`:`Lección ${w.lesson}`;
 const anchor=l=>'leccion-'+String(l).replace(/[^A-Za-z0-9-]/g,'');
 
-let words=[],loaded=false;
+let words=[],loaded=false,EX={};
+fetch('examples.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(j=>{EX=j||{};render()}).catch(()=>{});
 
+function exHTML(w){
+  const ex=EX[`${w.lesson}-${w.order}`]||[];
+  if(!ex.length)return '';
+  return `<details class="ex"><summary>Ejemplos (${ex.length})</summary><ul>${ex.map(([h,p,e])=>`<li><div class="s hz">${esc(h)}</div><div class="py p">${pyHTML(p)}</div><div class="t">${esc(e)}</div></li>`).join('')}</ul></details>`;
+}
 function cardHTML(w){
   const ss=sylls(w.py),t=ss.map(toneOf),tags=[];
   if(ss.some(isE))tags.push('<span class="tag warn">final -e</span>');
@@ -95,6 +106,7 @@ function cardHTML(w){
     ${w.type?`<div class="en">${esc(w.type)}</div>`:''}
     ${w.note?`<div class="note">${esc(w.note)}</div>`:''}
     ${tags.length?`<div class="tags">${tags.join('')}</div>`:''}
+    ${exHTML(w)}
   </article>`;
 }
 function render(){
